@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>London — A Poem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #c0392b 0%, #8e44ad 25%, #2980b9 50%, #16a085 75%, #f39c12 100%);
+            background-size: 300% 300%;
+            animation: gradientMove 12s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+            background: white;
+            animation: drift 20s ease-in-out infinite;
+        }
+
+        .c1 { width: 400px; height: 400px; top: -200px; left: -200px; animation-delay: 0s; }
+        .c2 { width: 300px; height: 300px; bottom: -150px; right: -150px; animation-delay: -5s; }
+        .c3 { width: 200px; height: 200px; top: 40%; left: 75%; animation-delay: -10s; }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(40px, -60px); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.93);
+            border-radius: 30px;
+            padding: 55px 45px;
+            max-width: 780px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 1s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            text-align: center;
+            background: linear-gradient(90deg, #c0392b, #8e44ad, #2980b9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-family: 'Lora', serif;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #999;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .rainbow-bar {
+            height: 5px;
+            width: 180px;
+            background: linear-gradient(90deg, #c0392b, #f39c12, #27ae60, #2980b9, #8e44ad);
+            border-radius: 5px;
+            margin: 0 auto 35px;
+        }
+
+        .poem {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #333;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        .stanza {
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .stanza:nth-child(1) { animation-delay: 0.4s; }
+        .stanza:nth-child(2) { animation-delay: 0.7s; }
+        .stanza:nth-child(3) { animation-delay: 1.0s; }
+        .stanza:nth-child(4) { animation-delay: 1.3s; }
+        .stanza:nth-child(5) { animation-delay: 1.6s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .highlight { color: #c0392b; font-weight: 400; }
+        .highlight2 { color: #2980b9; font-weight: 400; }
+        .highlight3 { color: #8e44ad; font-weight: 400; }
+
+        @media (max-width: 768px) {
+            .card { padding: 35px 25px; }
+            h1 { font-size: 2.8rem; }
+            .poem { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+
+    <div class="card">
+        <div class="icon">🏙️</div>
+        <h1>Dear London</h1>
+        <p class="subtitle">An ode to the greatest city on Earth</p>
+        <div class="rainbow-bar"></div>
+
+        <div class="poem">
+            <div class="stanza">
+                Dear London, you old, beautiful beast,<br>
+                Where every street holds a different feast,<br>
+                From <span class="highlight">cobblestones wet</span> in the morning grey,<br>
+                To golden sunsets at the end of the day.
+            </div>
+
+            <div class="stanza">
+                Your <span class="highlight2">Thames rolls wide</span> beneath bridges tall,<br>
+                While red buses rumble and black cabs call,<br>
+                The chime of Big Ben rings out through the air,<br>
+                And history breathes in the wind everywhere.
+            </div>
+
+            <div class="stanza">
+                From Camden's chaos to Chelsea's grace,<br>
+                Every borough wears a different face,<br>
+                <span class="highlight3">Piccadilly glitters</span>, the markets hum,<br>
+                And millions of stories forever become.
+            </div>
+
+            <div class="stanza">
+                A city of poets, of kings and of trade,<br>
+                Of fog and of fire that will never fade,<br>
+                Where <span class="highlight">strangers meet</span> on the Underground line,<br>
+                And somehow, together, their whole worlds align.
+            </div>
+
+            <div class="stanza">
+                So here's to you London, forever you stand,<br>
+                The greatest of cities, the most human land,<br>
+                With your <span class="highlight2">rain and your spark</span>, your grit and your art —<br>
+                Dear London, you live in my heart.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
